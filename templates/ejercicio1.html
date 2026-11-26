@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Ejercicio 1{% endblock %}
+{% block body_class %}form-page{% endblock %}
+
+{% block content %}
+  <main class="card">
+    <h1>Calculo de compras</h1>
+
+    <form action="{{ url_for('ejercicio1') }}" method="POST">
+      <div class="field">
+        <label for="nombre">Ingresa tu nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          value="{{ valores.nombre }}"
+          autocomplete="name"
+          required
+          enterkeyhint="next"
+          data-error="nombre-error"
+        >
+        <div id="nombre-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Ingresa tu nombre.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="edad">Ingresa tu edad</label>
+        <input
+          type="number"
+          id="edad"
+          name="edad"
+          min="0"
+          step="1"
+          value="{{ valores.edad }}"
+          required
+          enterkeyhint="next"
+          data-error="edad-error"
+        >
+        <div id="edad-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Ingresa una edad válida (0 o mayor).
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tarros">Ingresa la cantidad de tarros de pintura a comprar</label>
+        <input
+          type="number"
+          id="tarros"
+          name="tarros"
+          min="1"
+          step="1"
+          value="{{ valores.tarros }}"
+          required
+          enterkeyhint="done"
+          data-error="tarros-error"
+        >
+        <div id="tarros-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Ingresa al menos 1 tarro de pintura.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Calcular</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if resultado %}
+      <div class="result" aria-live="polite">
+        <p>Nombre del cliente: ${{ resultado.nombre }}</p>
+        <p>Total sin descuento: ${{ resultado.total_sin_descuento }}</p>
+        <p>El descuento es : ${{ resultado.descuento }}</p>
+        <p>El total a pagar es de : ${{ resultado.total_pagar }}</p>
+      </div>
+    {% endif %}
+  </main>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Ejercicio 2{% endblock %}
+{% block body_class %}form-page{% endblock %}
+
+{% block content %}
+  <main class="card">
+    <h1>Inicio de sesión</h1>
+
+    <form action="{{ url_for('ejercicio2') }}" method="POST">
+      <div class="field">
+        <label for="nombre">Ingresa tu nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          value="{{ valores.nombre }}"
+          autocomplete="username"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          enterkeyhint="next"
+          data-error="login-nombre-error"
+        >
+        <div id="login-nombre-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Ingresa tu nombre de usuario.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Ingresa tu contraseña</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          required
+          enterkeyhint="done"
+          data-error="login-password-error"
+        >
+        <div id="login-password-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Ingresa tu contraseña.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Verificar</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if mensaje %}
+      <div class="result" aria-live="polite">
+        <p>{{ mensaje }}</p>
+      </div>
+    {% endif %}
+  </main>
+{% endblock %}

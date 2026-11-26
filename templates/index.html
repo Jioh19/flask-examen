@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Examen DW{% endblock %}
+{% block body_class %}menu-page{% endblock %}
+
+{% block content %}
+  <main class="menu-container">
+    <a class="menu-btn btn-purple" href="{{ url_for('ejercicio1') }}">Ejercicio 1</a>
+    <a class="menu-btn btn-green" href="{{ url_for('ejercicio2') }}">Ejercicio 2</a>
+  </main>
+{% endblock %}
